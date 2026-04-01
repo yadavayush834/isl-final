@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: #000;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+.app-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  object-fit: cover;
+  /* Dark filter for better text contrast */
+  filter: brightness(0.7) contrast(1.1);
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 16px 6px 6px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.badge-new {
+  background: #fff;
+  color: #000;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-text {
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* Title */
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 6.5rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  letter-spacing: -1px;
+}
+
+.hero-title .line-break {
+  display: block;
+}
+
+.hero-title .line-break:nth-child(2) {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Subtitle */
+.hero-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 760px;
+  line-height: 1.6;
+  margin-bottom: 3.5rem;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Buttons */
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-glass .arrow {
+  font-weight: 300;
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-glass:hover .arrow {
+  transform: translate(3px, -3px);
+}
+
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.9;
+}
+
+.btn-text:hover {
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.btn-text .play-icon {
+  font-size: 1.2rem;
+}
+
+/* Animations */
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+}
+
+.glass-button {
+  padding: 15px 40px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 1px;
+}
+
+.glass-button.square {
+  border-radius: 4px;
+}
+
+.glass-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+.glass-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.bottom-button {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+
+.bottom-button:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+
+.bottom-button:active {
+  transform: translateX(-50%) translateY(1px);
+}
+
+/* Help Section & Video */
+.help-section {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.help-background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  object-fit: cover;
+}
+
+/* ======================================
+   Cloud Transition Overlay
+   ====================================== */
+.cloud-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* Each .cld is a cloud shape */
+.cld {
+  position: absolute;
+  background: #fff;
+  border-radius: 100px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Cloud puffs via ::before and ::after */
+.cld::before,
+.cld::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cld::before {
+  width: 55%;
+  height: 170%;
+  top: -80%;
+  left: 15%;
+}
+
+.cld::after {
+  width: 65%;
+  height: 200%;
+  top: -110%;
+  right: 10%;
+}
+
+/* Massive box-shadow so clouds merge and fill screen */
+.cld {
+  box-shadow:
+    0 0 100px 80px rgba(255, 255, 255, 0.9),
+    0 0 200px 160px rgba(255, 255, 255, 0.6),
+    0 0 300px 250px rgba(255, 255, 255, 0.3);
+}
+
+/* Position clouds off-screen at bottom — much bigger sizes */
+.cld-1 { left: -10%;  bottom: -250px; width: 500px; height: 180px; }
+.cld-2 { left: 25%;   bottom: -280px; width: 550px; height: 200px; }
+.cld-3 { right: -10%; bottom: -240px; width: 520px; height: 190px; }
+.cld-4 { left: 5%;    bottom: -400px; width: 480px; height: 170px; }
+.cld-5 { left: 40%;   bottom: -420px; width: 600px; height: 210px; }
+.cld-6 { right: 0%;   bottom: -380px; width: 500px; height: 180px; }
+.cld-7 { left: 0%;    bottom: -560px; width: 650px; height: 220px; }
+.cld-8 { right: 5%;   bottom: -580px; width: 580px; height: 200px; }
+
+/* ---- COVERING: clouds rise up in 1s ---- */
+.cloud-overlay.covering .cld-1 { animation: cloudRise 1s ease-out forwards;       --rise: -60vh; }
+.cloud-overlay.covering .cld-2 { animation: cloudRise 1s ease-out 0.03s forwards;  --rise: -55vh; }
+.cloud-overlay.covering .cld-3 { animation: cloudRise 1s ease-out 0.06s forwards;  --rise: -60vh; }
+.cloud-overlay.covering .cld-4 { animation: cloudRise 1s ease-out 0.09s forwards;  --rise: -80vh; }
+.cloud-overlay.covering .cld-5 { animation: cloudRise 1s ease-out 0.12s forwards;  --rise: -85vh; }
+.cloud-overlay.covering .cld-6 { animation: cloudRise 1s ease-out 0.06s forwards;  --rise: -80vh; }
+.cloud-overlay.covering .cld-7 { animation: cloudRise 1s ease-out 0.15s forwards;  --rise: -105vh; }
+.cloud-overlay.covering .cld-8 { animation: cloudRise 1s ease-out 0.1s forwards;   --rise: -110vh; }
+
+@keyframes cloudRise {
+  0%   { opacity: 0; transform: translateY(0) scale(1); }
+  20%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(var(--rise, -70vh)) scale(1.1); }
+}
+
+/* ---- COVERED: clouds hold in place ---- */
+.cloud-overlay.covered .cld-1 { opacity: 1; transform: translateY(-60vh)  scale(1.1); }
+.cloud-overlay.covered .cld-2 { opacity: 1; transform: translateY(-55vh)  scale(1.1); }
+.cloud-overlay.covered .cld-3 { opacity: 1; transform: translateY(-60vh)  scale(1.1); }
+.cloud-overlay.covered .cld-4 { opacity: 1; transform: translateY(-80vh)  scale(1.1); }
+.cloud-overlay.covered .cld-5 { opacity: 1; transform: translateY(-85vh)  scale(1.1); }
+.cloud-overlay.covered .cld-6 { opacity: 1; transform: translateY(-80vh)  scale(1.1); }
+.cloud-overlay.covered .cld-7 { opacity: 1; transform: translateY(-105vh) scale(1.1); }
+.cloud-overlay.covered .cld-8 { opacity: 1; transform: translateY(-110vh) scale(1.1); }
+
+/* ---- OPENING: clouds split apart and fade out ---- */
+.cloud-overlay.opening .cld-1 { animation: cloudOpenLeft  1.6s ease-in forwards; --start-y: -60vh; }
+.cloud-overlay.opening .cld-2 { animation: cloudOpenUp    1.6s ease-in 0.1s forwards; --start-y: -55vh; }
+.cloud-overlay.opening .cld-3 { animation: cloudOpenRight 1.6s ease-in 0.05s forwards; --start-y: -60vh; }
+.cloud-overlay.opening .cld-4 { animation: cloudOpenLeft  1.6s ease-in 0.15s forwards; --start-y: -80vh; }
+.cloud-overlay.opening .cld-5 { animation: cloudOpenUp    1.6s ease-in 0.2s forwards; --start-y: -85vh; }
+.cloud-overlay.opening .cld-6 { animation: cloudOpenRight 1.6s ease-in 0.1s forwards; --start-y: -80vh; }
+.cloud-overlay.opening .cld-7 { animation: cloudOpenLeft  1.6s ease-in 0.25s forwards; --start-y: -105vh; }
+.cloud-overlay.opening .cld-8 { animation: cloudOpenRight 1.6s ease-in 0.2s forwards; --start-y: -110vh; }
+
+@keyframes cloudOpenLeft {
+  0%   { opacity: 1; transform: translateY(var(--start-y, -70vh)) translateX(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(var(--start-y, -70vh)) translateX(-120vw) scale(1.3); }
+}
+
+@keyframes cloudOpenRight {
+  0%   { opacity: 1; transform: translateY(var(--start-y, -70vh)) translateX(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(var(--start-y, -70vh)) translateX(120vw) scale(1.3); }
+}
+
+@keyframes cloudOpenUp {
+  0%   { opacity: 1; transform: translateY(var(--start-y, -70vh)) translateX(0) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-160vh) translateX(0) scale(1.5); }
+}
+
