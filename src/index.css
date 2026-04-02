@@ -280,27 +280,298 @@ body, html {
   transform: translateX(-50%) translateY(1px);
 }
 
-/* Help Section & Video */
-.help-section {
+/* ======================================
+   Studio Ghibli UI Overhaul 
+   ====================================== */
+.ghibli-section {
   position: relative;
   width: 100vw;
   min-height: 100vh;
-  background: #000;
   display: flex;
   justify-content: center;
   align-items: center;
   overflow: hidden;
   z-index: 2;
+  background-color: #a4b5c4;
 }
 
-.help-background-video {
+.ghibli-bg {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+  z-index: 0;
+}
+
+.ghibli-card {
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  height: 80vh;
+  min-height: 600px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 4px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Diagonal shape representing the pink background in the mockup */
+.ghibli-card::before {
+  content: "";
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  bottom: 0;
+  left: 45%;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(235, 160, 160, 0.45), rgba(210, 115, 115, 0.15));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  transform: skewX(-12deg);
+  transform-origin: bottom left;
+  z-index: -1;
+  transition: all 0.5s ease;
+}
+
+/* Navbar */
+.ghibli-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 50px;
+  z-index: 10;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link.active {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.menu-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  width: 24px;
+  height: 2px;
+  background: #1a1a1a;
+  border-radius: 2px;
+}
+
+/* Main Content Wrapper */
+.ghibli-content-wrapper {
+  display: flex;
+  flex: 1;
+  position: relative;
+  padding: 0 50px;
+}
+
+.ghibli-left {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ghibli-right {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ghibli-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
   z-index: 1;
+}
+
+/* Slider Window Styling */
+.image-slider-window {
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16/10;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(0,0,0,0.1);
+  margin-left: 10px;
+}
+
+.slider-image {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.watch-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.watch-btn:hover {
+  transform: translateY(-2px);
+}
+
+.play-triangle {
+  font-size: 0.8rem;
+}
+
+.imdb-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+}
+
+/* Center Character Image */
+.chihiro-img {
+  max-height: none;
+  height: 140%;
+  position: absolute;
+  bottom: -100px;
+  object-fit: contain;
+  z-index: 10;
+}
+
+/* Right Side Styling */
+.ghibli-right {
+  align-items: flex-end;
+  text-align: left;
+}
+
+.movie-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #222;
+  line-height: 1.8;
+  max-width: 380px;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+.director-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: #222;
+  max-width: 380px;
+  width: 100%;
+}
+
+.director-text strong {
+  font-weight: 700;
+}
+
+/* Bottom Nav */
+.ghibli-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 50px;
+  z-index: 10;
+}
+
+.nav-btn-bottom {
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.3s;
+}
+
+.nav-btn-bottom:hover {
+  opacity: 0.7;
+}
+
+.nav-btn-bottom .arrow {
+  background: rgba(255, 255, 255, 0.4);
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+
+/* Responsive constraints */
+@media (max-width: 1024px) {
+  .movie-title {
+    font-size: 4rem;
+  }
+  .ghibli-content-wrapper {
+    flex-direction: column;
+    overflow-y: auto;
+    align-items: center;
+    padding: 20px;
+  }
+  .ghibli-left, .ghibli-right {
+    text-align: center;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .movie-desc {
+    text-align: center;
+  }
+  .chihiro-img {
+    position: relative;
+    max-height: 40vh;
+  }
 }
 
 /* ======================================

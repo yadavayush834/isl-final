@@ -3,6 +3,22 @@ import React, { useRef, useState, useCallback } from 'react';
 function App() {
   const helpRef = useRef(null);
   const [transitionState, setTransitionState] = useState('idle');
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const helpImages = [
+    '/src/assets/help_images/Gemini_Generated_Image_kf9ivgkf9ivgkf9i.png',
+    '/src/assets/help_images/Gemini_Generated_Image_m0r3jtm0r3jtm0r3.png',
+    '/src/assets/help_images/Gemini_Generated_Image_p3ic53p3ic53p3ic.png',
+    '/src/assets/help_images/Gemini_Generated_Image_se2egsse2egsse2e.png'
+  ];
+
+  const nextImage = () => {
+    setCurrentImageIndex((prev) => (prev + 1) % helpImages.length);
+  };
+
+  const prevImage = () => {
+    setCurrentImageIndex((prev) => (prev - 1 + helpImages.length) % helpImages.length);
+  };
 
   const scrollToHelp = useCallback(() => {
     if (transitionState !== 'idle') return;
@@ -66,17 +82,53 @@ function App() {
         </div>
       </div>
 
-      <div className="help-section" ref={helpRef}>
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="help-background-video"
-        >
-          <source src="/abj.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
+      <div className="help-section ghibli-section" ref={helpRef}>
+        <div className="ghibli-bg" style={{ backgroundImage: "url('/src/assets/ghibli_bg.png')" }} />
+        
+        <div className="ghibli-card">
+          <nav className="ghibli-nav">
+            <div className="nav-links">
+              <a href="#1" className="nav-link">1</a>
+              <a href="#2" className="nav-link active">2</a>
+              <a href="#3" className="nav-link">3</a>
+            </div>
+            <div className="menu-icon">
+              <div className="hamburger-line"></div>
+              <div className="hamburger-line"></div>
+              <div className="hamburger-line"></div>
+            </div>
+          </nav>
+          
+          <div className="ghibli-content-wrapper">
+            <div className="ghibli-left">
+              <div className="image-slider-window">
+                <img 
+                  src={helpImages[currentImageIndex]} 
+                  alt={`Slide ${currentImageIndex + 1}`} 
+                  className="slider-image" 
+                />
+              </div>
+              <div className="action-buttons">
+                <button className="watch-btn" onClick={prevImage}>
+                  &lt;
+                </button>
+                <button className="watch-btn" onClick={nextImage}>
+                  &gt;
+                </button>
+              </div>
+            </div>
+
+            <div className="ghibli-center">
+              <img src="/src/assets/cro.png" alt="Chihiro" className="chihiro-img" />
+            </div>
+
+            <div className="ghibli-right">
+              <h2 className="movie-title" style={{ fontSize: '4.5rem', marginBottom: '0', fontFamily: "'Playfair Display', serif", fontWeight: 500, color: '#111', lineHeight: 0.95 }}>
+                Image {currentImageIndex + 1}
+              </h2>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Cloud Transition Overlay */}
