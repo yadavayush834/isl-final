@@ -1,0 +1,33 @@
+:root {
+  --light-bg: #eeeded;
+  --light-text: #0E1334;
+  --dark-bg: #0E1334;
+  --dark-text: #eeeded;
+}
+
+.light-theme {
+  --background-color: var(--light-bg);
+  --text-color: var(--light-text);
+  --hero-badge-bg: rgba(0, 0, 0, 0.1);
+  --hero-badge-border: rgba(0, 0, 0, 0.4);
+  --badge-new-bg: #000;
+  --badge-new-text: #fff;
+  --badge-text-color: #000;
+}
+
+.dark-theme {
+  --background-color: var(--dark-bg);
+  --text-color: var(--dark-text);
+  --hero-badge-bg: rgba(255, 255, 255, 0.1);
+  --hero-badge-border: rgba(255, 255, 255, 0.4);
+  --badge-new-bg: #fff;
+  --badge-new-text: #000;
+  --badge-text-color: #fff;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
